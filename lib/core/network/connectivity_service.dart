@@ -13,14 +13,13 @@ abstract interface class ConnectivityService {
 /// [ConnectivityService] implementation backed by `connectivity_plus`.
 class ConnectivityPlusService implements ConnectivityService {
   ConnectivityPlusService([Connectivity? connectivity])
-      : _connectivity = connectivity ?? Connectivity();
+    : _connectivity = connectivity ?? Connectivity();
 
   final Connectivity _connectivity;
 
   @override
-  Stream<bool> get onConnectivityChanged => _connectivity.onConnectivityChanged
-      .map(_hasActiveTransport)
-      .distinct();
+  Stream<bool> get onConnectivityChanged =>
+      _connectivity.onConnectivityChanged.map(_hasActiveTransport).distinct();
 
   @override
   Future<bool> hasNetworkTransport() async {
@@ -32,4 +31,3 @@ class ConnectivityPlusService implements ConnectivityService {
     return results.any((result) => result != ConnectivityResult.none);
   }
 }
-

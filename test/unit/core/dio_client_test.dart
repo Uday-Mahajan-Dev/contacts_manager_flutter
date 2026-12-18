@@ -27,28 +27,28 @@ void main() {
         () => createDioClient(baseUrl: 'ftp://dummyjson.com'),
         throwsArgumentError,
       );
-      expect(
-        () => createDioClient(baseUrl: 'not-a-url'),
-        throwsArgumentError,
-      );
+      expect(() => createDioClient(baseUrl: 'not-a-url'), throwsArgumentError);
     });
   });
 
   group('DioErrorMapper', () {
     final requestOptions = RequestOptions(path: '/users');
 
-    test('maps timeout exceptions to TimeoutFailure without leaking details', () {
-      final failure = DioErrorMapper.fromException(
-        DioException(
-          requestOptions: requestOptions,
-          type: DioExceptionType.connectionTimeout,
-          message: 'internal socket timeout 10.0.0.1:443',
-        ),
-      );
+    test(
+      'maps timeout exceptions to TimeoutFailure without leaking details',
+      () {
+        final failure = DioErrorMapper.fromException(
+          DioException(
+            requestOptions: requestOptions,
+            type: DioExceptionType.connectionTimeout,
+            message: 'internal socket timeout 10.0.0.1:443',
+          ),
+        );
 
-      expect(failure, isA<TimeoutFailure>());
-      expect(failure.userMessage, isNot(contains('10.0.0.1')));
-    });
+        expect(failure, isA<TimeoutFailure>());
+        expect(failure.userMessage, isNot(contains('10.0.0.1')));
+      },
+    );
 
     test('maps connection errors to NetworkFailure', () {
       final failure = DioErrorMapper.fromException(
@@ -117,4 +117,3 @@ void main() {
     });
   });
 }
-

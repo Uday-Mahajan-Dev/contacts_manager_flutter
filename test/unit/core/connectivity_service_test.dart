@@ -16,8 +16,9 @@ void main() {
     setUp(() {
       mockConnectivity = _MockConnectivity();
       controller = StreamController<List<ConnectivityResult>>.broadcast();
-      when(() => mockConnectivity.onConnectivityChanged)
-          .thenAnswer((_) => controller.stream);
+      when(
+        () => mockConnectivity.onConnectivityChanged,
+      ).thenAnswer((_) => controller.stream);
       service = ConnectivityPlusService(mockConnectivity);
     });
 
@@ -25,19 +26,27 @@ void main() {
       await controller.close();
     });
 
-    test('hasNetworkTransport returns true when wifi or mobile is present', () async {
-      when(() => mockConnectivity.checkConnectivity())
-          .thenAnswer((_) async => [ConnectivityResult.wifi]);
+    test(
+      'hasNetworkTransport returns true when wifi or mobile is present',
+      () async {
+        when(
+          () => mockConnectivity.checkConnectivity(),
+        ).thenAnswer((_) async => [ConnectivityResult.wifi]);
 
-      expect(await service.hasNetworkTransport(), isTrue);
-    });
+        expect(await service.hasNetworkTransport(), isTrue);
+      },
+    );
 
-    test('hasNetworkTransport returns false when only none is present', () async {
-      when(() => mockConnectivity.checkConnectivity())
-          .thenAnswer((_) async => [ConnectivityResult.none]);
+    test(
+      'hasNetworkTransport returns false when only none is present',
+      () async {
+        when(
+          () => mockConnectivity.checkConnectivity(),
+        ).thenAnswer((_) async => [ConnectivityResult.none]);
 
-      expect(await service.hasNetworkTransport(), isFalse);
-    });
+        expect(await service.hasNetworkTransport(), isFalse);
+      },
+    );
 
     test('onConnectivityChanged maps transport list to boolean', () async {
       final events = <bool>[];
@@ -52,4 +61,3 @@ void main() {
     });
   });
 }
-

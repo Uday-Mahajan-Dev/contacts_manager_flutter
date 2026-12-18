@@ -55,10 +55,7 @@ class _SanitizedDebugLogInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     options.extra[_startTimeKey] = DateTime.now().millisecondsSinceEpoch;
-    developer.log(
-      'HTTP ${options.method} ${options.path}',
-      name: 'network',
-    );
+    developer.log('HTTP ${options.method} ${options.path}', name: 'network');
     handler.next(options);
   }
 
@@ -96,4 +93,3 @@ class _SanitizedDebugLogInterceptor extends Interceptor {
     return -1;
   }
 }
-
