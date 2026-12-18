@@ -8,9 +8,7 @@ class BootstrapHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(AppConstants.appTitle),
-      ),
+      appBar: AppBar(title: const Text(AppConstants.appTitle)),
       body: const Center(
         child: Padding(
           padding: EdgeInsets.all(24),
@@ -23,4 +21,3 @@ class BootstrapHomeScreen extends StatelessWidget {
     );
   }
 }
-
