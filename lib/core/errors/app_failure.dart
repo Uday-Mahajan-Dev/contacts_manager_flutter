@@ -5,10 +5,7 @@ import 'package:equatable/equatable.dart';
 /// Messages in [userMessage] must never contain raw stack traces,
 /// credentials, internal URLs, or sensitive payloads.
 sealed class AppFailure extends Equatable implements Exception {
-  const AppFailure({
-    required this.userMessage,
-    required this.code,
-  });
+  const AppFailure({required this.userMessage, required this.code});
 
   final String userMessage;
   final String code;
@@ -86,4 +83,3 @@ final class UnknownFailure extends AppFailure {
     super.code = 'unknown_error',
   });
 }
-
